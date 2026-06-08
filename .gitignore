@@ -1,0 +1,4 @@
+/output/*.csv
+/logs/*.log
+/.idea/
+/vendor/
