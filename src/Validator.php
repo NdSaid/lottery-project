@@ -6,10 +6,14 @@ class Validator
 {
     public static function validerGrille(array $row): bool
     {
-        $requiredKeys = ['n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'chance'];
+        $requiredKeys = ['joueur_id', 'grille_num', 'n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'chance'];
         foreach ($requiredKeys as $key) {
             if (!isset($row[$key])) return false;
         }
+
+        // Validation du numéro de grille (1-5)
+        $grilleNum = (int)$row['grille_num'];
+        if ($grilleNum < 1 || $grilleNum > 5) return false;
 
         $numeros = [
             (int)$row['n1'], (int)$row['n2'], (int)$row['n3'],

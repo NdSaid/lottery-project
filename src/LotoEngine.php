@@ -49,10 +49,20 @@ class LotoEngine
         $joueurs = $parser->lire($fichierEntree);
         $gagnants = [];
         $dateTirage = date('Y-m-d H:i:s');
+        $grillesParJoueur = [];
 
         foreach ($joueurs as $grille) {
+            $joueurId = $grille['joueur_id'] ?? 'inconnu';
+
             if (!Validator::validerGrille($grille)) {
-                error_log("Grille invalide pour le joueur ID " . ($grille['joueur_id'] ?? 'inconnu'));
+                error_log("Grille invalide pour le joueur ID " . $joueurId);
+                continue;
+            }
+
+            // Gestion de la limite de 5 grilles par joueur
+            $grillesParJoueur[$joueurId] = ($grillesParJoueur[$joueurId] ?? 0) + 1;
+            if ($grillesParJoueur[$joueurId] > 5) {
+                error_log("Limite de 5 grilles dépassée pour le joueur ID " . $joueurId . ". Grille ignorée.");
                 continue;
             }
 
