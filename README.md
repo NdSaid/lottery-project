@@ -31,6 +31,28 @@ Ce projet est une solution complète pour la gestion hebdomadaire des tirages du
    ```
 3. Les résultats seront générés dans le dossier `output/` avec un horodatage.
 
+### Planification avec cron
+
+Pour exécuter le tirage automatiquement chaque samedi matin, vous pouvez utiliser un script shell et ajouter une ligne dans la crontab.
+
+1. Rendre le script exécutable :
+   ```bash
+   chmod +x run_tirage.sh
+   ```
+
+2. Éditer la crontab de l’utilisateur :
+   ```bash
+   crontab -e
+   ```
+
+3. Ajouter cette ligne (adaptée au chemin absolu du projet) :
+   ```cron
+   0 6 * * 6 /home/hussein/lottery-project/lottery-project/run_tirage.sh >> /home/hussein/lottery-project/lottery-project/cron.log 2>&1
+   ```
+
+   - `0 6 * * 6` : chaque samedi à 06:00.
+   - `cron.log` : journalise la sortie et les erreurs.
+
 ##  Format des Données
 
 ### Entrée (`joueurs.csv`)
