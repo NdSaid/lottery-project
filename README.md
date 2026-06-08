@@ -1,8 +1,8 @@
-# 🎰 Moteur de Tirage Loto - Projet Backend PHP
+#  Moteur de Tirage Loto - Projet Backend PHP
 
 Ce projet est une solution complète pour la gestion hebdomadaire des tirages du Loto, développée dans le cadre d'un exercice technique. Il permet d'importer les grilles des joueurs via un fichier CSV, de simuler un tirage aléatoire sécurisé, et de générer un rapport des gagnants classés par rangs.
 
-## 📋 Architecture & Technologies
+##  Architecture & Technologies
 - **Langage** : PHP 8.2+
 - **Architecture** : Orientée Objet (SOLID)
 - **Composants** :
@@ -11,7 +11,7 @@ Ce projet est une solution complète pour la gestion hebdomadaire des tirages du
   - `Validator` : Validation des règles métiers (7 numéros distincts, plages de valeurs).
 - **Sécurité** : Utilisation de `random_int()` pour des tirages cryptographiquement sûrs.
 
-## 🚀 Installation et Utilisation
+##  Installation et Utilisation
 
 ### Prérequis
 - PHP 8.2 ou supérieur installé sur votre machine.
@@ -31,7 +31,7 @@ Ce projet est une solution complète pour la gestion hebdomadaire des tirages du
    ```
 3. Les résultats seront générés dans le dossier `output/` avec un horodatage.
 
-## 📊 Format des Données
+##  Format des Données
 
 ### Entrée (`joueurs.csv`)
 Le fichier doit contenir les colonnes suivantes :
@@ -45,7 +45,7 @@ Le fichier doit contenir les colonnes suivantes :
 - **Rang 5** : 2 numéros (+ ou - chance)
 - **Rang 6** : 1 numéro + chance OU Aucun numéro + chance
 
-## 🛠 Organisation du Code
+## Organisation du Code
 - `/src` : Classes métiers.
 - `/input` : Fichiers sources fournis par le client.
 - `/output` : Historique des fichiers gagnants générés.
