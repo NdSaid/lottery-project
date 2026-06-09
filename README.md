@@ -19,8 +19,8 @@ Ce projet est une solution complète pour la gestion hebdomadaire des tirages du
 ### Installation
 1. Clonez le dépôt :
    ```bash
-   git clone https://github.com/VOTRE_PSEUDO/loto-engine-php.git
-   cd loto-engine-php
+   git clone <repository-url>
+   cd <project-directory>
    ```
 
 ### Lancer un tirage
@@ -47,7 +47,7 @@ Pour exécuter le tirage automatiquement chaque samedi matin, vous pouvez utilis
 
 3. Ajouter cette ligne (adaptée au chemin absolu du projet) :
    ```cron
-   0 6 * * 6 /home/hussein/lottery-project/lottery-project/run_tirage.sh >> /home/hussein/lottery-project/lottery-project/cron.log 2>&1
+   0 6 * * 6 /path/to/project/run.sh >> /path/to/project/cron.log 2>&1
    ```
 
    - `0 6 * * 6` : chaque samedi à 06:00.
